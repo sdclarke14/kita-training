@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kita's training</title>
+<meta name="claude:search" content="A dog training app that builds a plan from a survey, then coaches the owner through 29 illustrated lessons, from sit to off leash control, scent games and obstacles. A live mode with big buttons and a voice runs the session. The person counts five tries at a time, and the app says whether to move up, repeat or make it easier. It has level tests, a timer, a problem fixer and a log. Green look with drawn scenes. Also a puppy trainer or obedience course.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b7a4b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kita">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10201a);--ink:light-dark(#14271d,#eef6ee);--soft:light-dark(#4b6155,#a9c0b2);--line:light-dark(#cfdcd2,#2f4a3d);--panel:light-dark(#e9f4e6,#1a3127);--lawn:light-dark(#2b7a4b,#1b5535);--deep:light-dark(#1d5c37,#123d26);--ball:#e2f24f;--red:light-dark(#c93622,#ff8a73);--link:light-dark(#1d6b3f,#9fe0b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:72px 0 100px}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:28px}h3{font-size:20px}p{margin:0;max-width:66ch}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px;padding:10px 18px;font-weight:700;background:var(--panel);color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding:0 max(16px,4vw,env(safe-area-inset-right,0px)) 0 max(16px,4vw,env(safe-area-inset-left,0px))}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;margin:auto}
+nav a{display:grid;place-items:center;min-height:58px;color:var(--soft);font-weight:700;text-decoration:none;border-top:4px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--lawn)}
+.hero{background:var(--lawn);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:8px 32px;align-items:end;padding-top:28px}
+.hero .t{padding-bottom:28px;display:grid;gap:12px;align-self:center}
+.hero svg{width:100%;max-height:330px;display:block}
+.week{display:flex;gap:6px;margin-top:6px}.week span{width:34px;text-align:center;font-size:13px;font-weight:600}
+.week i{display:block;height:34px;border-radius:50%;border:2px solid var(--line);margin-bottom:2px}.week .on i{background:var(--ball);border-color:var(--ball)}
+.sec{padding-block:28px;display:grid;gap:16px}
+.do{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.do>div{display:grid;gap:14px}.how{font-size:19px;line-height:1.5}
+.reps{display:flex;gap:10px}.reps i{width:44px;height:44px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font:800 18px Gabarito,sans-serif}
+.reps .y{background:var(--ball);color:#14271d;border:0}.reps .n{border:3px solid var(--red);color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{min-height:68px;font-size:20px}
+.go{background:var(--ball);color:#14271d}.dk{background:var(--deep);color:#fff}
+.say{background:var(--panel);border-radius:16px;padding:18px;display:grid;gap:10px}
+.time{font:800 52px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft)}small{font-size:14px}
+.plain{background:none;padding-inline:4px;color:var(--link);text-decoration:underline}
+ol,ul{margin:0;padding-left:22px}li{margin-block:6px}
+.list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
+.list li{margin:0;border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;padding:12px 0;min-height:68px;color:inherit;text-decoration:none}
+.list b{display:block;font-size:17px}.list a:hover b{text-decoration:underline}
+.tick{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800}
+.tick.d{background:var(--ball);border-color:var(--ball);color:#14271d}
+.steps{list-style:none;padding:0;display:grid;gap:0}.steps li{margin:0;padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:36px 1fr;gap:12px}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;font:600 19px Gabarito,sans-serif;min-height:52px}details>div{padding-bottom:18px;display:grid;gap:10px}
+input,textarea{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+label{font-weight:600;display:grid;gap:6px}
+.log{list-style:none;padding:0}.log li{border-top:1px solid var(--line);margin:0;padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+main a:not([href^="#lesson"]){color:var(--link)}.warn a{color:#fff!important}
+.hero .sc{border-radius:16px;margin-bottom:28px;max-height:none}.sc{width:100%;display:block;border-radius:14px}.sc text{font-family:Figtree,sans-serif;font-weight:700}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:26px 24px}.cards li{margin:0;display:grid;gap:10px;align-content:start}.cards a{color:inherit;text-decoration:none}.cards a b{display:block;font:800 21px Gabarito,sans-serif;margin-top:10px}.cards a:hover b{text-decoration:underline}
+.st{display:grid;grid-template-columns:34px 1fr;gap:10px}.pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px}.pair>div{display:grid;gap:12px;align-content:start}
+fieldset{border:0;padding:0;margin:14px 0 0;display:grid;gap:10px}legend,.q{font:800 23px/1.15 Gabarito,sans-serif;padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;display:block}.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.chip span{display:grid;align-items:center;min-height:46px;padding:8px 16px;border-radius:23px;background:var(--panel);font-weight:600}.chip input:checked+span{background:var(--lawn);color:#fff}.chip input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px 28px}.sk>div{display:grid;gap:6px}.sk .chip span{padding-inline:14px}.big{min-height:60px;font-size:20px;padding-inline:30px}#serr{color:var(--red);font-weight:700}
+.lv>div{align-content:start;display:grid;gap:4px}.ck{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;min-height:44px;font-weight:400;border-top:1px solid var(--line);padding:6px 0}.ck input{width:24px;height:24px;margin:0;accent-color:var(--lawn)}
+nav[hidden]{display:none}.btn{display:inline-grid;place-items:center;min-height:56px;padding:10px 28px;border-radius:12px;font:800 20px Gabarito,sans-serif;text-decoration:none}main a.btn{color:#14271d!important}
+.live{max-width:640px;min-height:100vh;min-height:100dvh;margin:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px}.live h1{font-size:32px}.lt{display:flex;justify-content:space-between;align-items:center;gap:12px}.lt .time{font-size:34px}.lb{margin-top:auto;display:grid;gap:12px;position:sticky;bottom:0;background:var(--bg);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}.lb>.go{min-height:64px;font-size:20px}.live .two button{min-height:104px;font-size:23px}.live .reps{justify-content:center}.live .reps i{width:38px;height:38px}.live .row{justify-content:center}.big5{font:800 96px/1 Gabarito,sans-serif}.big5 small{font-size:32px}.hold{background:var(--panel);border-radius:14px;padding:12px;display:grid;gap:8px}.hold button{background:var(--bg)}body:has(.live){padding-bottom:0}
+.warn{background:var(--deep);color:#fff}.warn a{color:#fff}
+#toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 24px);left:50%;translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;z-index:6}
+#toast[hidden]{display:none}
+@media(max-width:680px){.do{grid-template-columns:minmax(0,1fr)}.hero .w{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding-top:20px}.hero .t{padding-bottom:18px}.hero .wk{grid-column:1/-1;padding-bottom:16px}.week{justify-content:space-between}.time{font-size:44px}.hero .wide{grid-template-columns:minmax(0,1fr)}.hero .wide .t{padding-bottom:4px}.hero .wide .sc{margin-bottom:20px}nav a{font-size:15px}}
+</style></head><body>
+<main id="app"></main>
+<nav aria-label="Main"><div id="nav"></div></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+// L: id, name, stage, pose, goal, steps [title, how], watch out
+const STAGES=["Speak her language","House basics","Self control","Out in the world","Next level control","Jobs and fitness"];
+const L=[
+["marker","The word yes",0,"sit","She learns that yes means a treat is coming. You will use it in every lesson after this.",[
+["Yes, then treat","Quiet room, pea sized treats. Say yes in a bright voice, then hand her a treat within a second. She doesn't have to do anything to earn it."],
+["Wait for the look","Let her look away. Say yes once. Count it if her head turns back to you for the treat."],
+["Catch a good moment","Stand still and wait. The instant she looks at you by herself, say yes and treat."]],
+"Say yes first, then reach for the treat. If your hand moves first, she watches the hand and ignores the word."],
+["name","Her name",0,"stand","Hearing her name makes her look at you.",[
+["Name at close range","Stand an arm's length away. Say her name once. When she looks at you, yes and treat."],
+["Name while she looks away","Wait until she's looking at something else. Say it once. Yes and treat when she turns."],
+["Name from across the room","Same thing from about ten feet away, in a room with a little going on."]],
+"Don't repeat her name over and over. That teaches her to ignore it. Move closer and try again instead."],
+["sit","Sit",0,"sit","She sits when you ask, with no treat in your hand.",[
+["Follow the treat","Hold a treat at her nose and slowly lift it up and back over her head. Her bottom drops. Say yes the moment it touches the floor, then treat."],
+["Empty hand","Make the same hand motion with no treat in it. Yes when she sits, then treat from your pocket."],
+["Add the word","Say sit once, pause a beat, then do the hand motion. Yes and treat."],
+["Word only","Say sit and keep your hands still. Give her three seconds to work it out."]],
+"Never push her bottom down. If she backs up, practice with a wall behind her. If she jumps, hold the treat lower."],
+["down","Down",0,"down","She lies down when you ask.",[
+["Follow it to the floor","From a sit, move a treat from her nose slowly straight down to the floor. Yes when both elbows touch, then treat."],
+["Empty hand","Same motion with no treat in your hand. Yes on the elbows, treat from the other hand."],
+["Add the word","Say down once, pause, then do the motion."],
+["Word only","Say down and keep your hands still. Give her a few seconds."]],
+"If she pops up to stand, your hand is moving forward too fast. On a cold hard floor, try a rug."],
+["free","The release word",1,"walk","Free tells her she's done and can move. Stay makes no sense to her without it.",[
+["Free, then toss","With her in a sit, say free, then toss a treat a few feet away so she gets up."],
+["Free, wait, then toss","Say free and hold still. Toss the treat only after she starts to move."],
+["Two second pause","Ask for a sit, feed one treat while she holds it, count to two, then say free."]],
+"Pick one word and keep it. Avoid okay if you say it all day long, because she'll release herself by accident."],
+["stay","Stay",1,"sit","She holds a sit until you say free. Build time first, then distance.",[
+["Three seconds","Ask for sit. Say stay. Count to three, treat her while she's still sitting, then say free."],
+["Ten seconds","Add a second or two at a time until you reach ten. Treat once in the middle and once at the end."],
+["One step back","Drop the time back to two seconds. Take one step back, return, treat, then free."],
+["Ten feet away","Add a step at a time. Always walk back to her before you treat and release."]],
+"If she gets up, nothing bad happens. Just make the next one shorter. Change only time or distance, never both at once."],
+["come","Come",1,"walk","She runs to you when you call. This is the one that can save her life.",[
+["Come means treats","Indoors, say come and hand her a treat right at your feet. She's already close, so it's easy."],
+["Call and back away","Toss a treat a few feet off. When she finishes, say come and take quick steps backward. Yes and treat when she arrives."],
+["Room to room","Call once from another room. Throw a small party when she finds you."],
+["Touch the collar","Call her, hold her collar gently for a second, feed two treats, then say free."]],
+"Never call her to something she hates, like a bath or the end of playtime. Go get her for those."],
+["drop","Drop it",1,"stand","She lets go of whatever is in her mouth.",[
+["Trade a toy","While she holds a toy she only kind of likes, put a treat at her nose. When she lets go, yes, treat, then give the toy back."],
+["Add the word","Say drop it, pause a beat, then bring out the treat."],
+["Better toy","Same thing with a toy she loves. Use a better treat to match."]],
+"Don't chase her or pry her mouth open. If she stiffens or growls over food or toys, stop and work with a professional."],
+["leave","Leave it",2,"sit","She turns away from something she wants.",[
+["Closed fist","Hold a treat in your fist and let her sniff. The moment she backs off, yes, and treat from your other hand."],
+["Open hand","Open your palm. Close it if she dives in. Yes when she holds back, and treat from the other hand."],
+["On the floor","Put a treat on the floor under your hand, then lift your hand. Say leave it once. Pay from your pocket."],
+["Walk past it","With her on leash, walk past a treat on the floor. Say leave it, yes when she looks at you, pay well."]],
+"Never let her have the thing you told her to leave. Pay her with a different treat, so leaving it is always the better deal."],
+["leash","Loose leash walking",2,"walk","She walks beside you with slack in the leash.",[
+["Stand and pay","Leash on, indoors. Stand still and feed a few treats at your leg while the leash is loose."],
+["One step","Take one step. When she catches up beside you, yes and treat at your knee."],
+["Ten steps","Walk ten steps in the house or yard. Treat every two or three steps while the leash is slack."],
+["Quiet street","Same thing outside. When the leash goes tight, stop or turn around. Move again when it's slack."]],
+"Going forward is the reward. If pulling gets her where she wants to go, she'll keep pulling. Let her sniff too, on your cue."],
+["place","Place",2,"down","She goes to her bed and stays there while you live your life.",[
+["Step on it","Toss a treat on her bed. When all four paws are on it, yes, and treat again on the bed."],
+["Lie down there","Once she's on the bed, ask for down. Feed three treats, one at a time, between her paws."],
+["Send her","Point and say place from a few feet away. Yes when she gets on."],
+["Two minutes","Sit nearby. Drop a treat on the bed every ten or fifteen seconds, then stretch the gaps."]],
+"The treats always land on the bed, never in your hand. The bed is what pays."],
+["door","Wait at the door",2,"sit","An open door is no longer an invitation to bolt.",[
+["Hand on the knob","Leash on. Ask for sit. Touch the knob. If she holds, yes and treat."],
+["Open a crack","Open the door an inch. If she gets up, close it calmly and try again."],
+["Wide open","Open it all the way, count to three, treat, then say free and go out together."]],
+"Keep the leash on for every step of this one, even when she's getting it right."],
+["greet","Polite hellos",3,"sit","Four paws on the floor when people show up.",[
+["You walk in","Step out and come back in. All four paws down gets a yes and a treat, down low. If she jumps, turn away."],
+["A helper walks up","Hold the leash. Your helper only comes closer while she's sitting. If she gets up, they step back."],
+["A real guest","Ask for sit before you open the door. Feed treats low while the guest says hello."]],
+"Everybody has to follow the same rule. One person who pets her while she jumps keeps the habit going."],
+["proof","Stay with distractions",3,"down","Her stay holds when life is happening around her.",[
+["You move around","Short stay, two seconds. Clap once or do one jumping jack. Treat if she holds."],
+["Toy on the floor","Set a toy down ten feet away during a short stay. Treat, then free."],
+["Back door open","Leash on, door open, three second stay. Build from there."],
+["Front yard","Leash on, outside. Start at one second again and use your best treats."]],
+"Every time you add a distraction, make the time and distance easy again."],
+["recall","Come, outdoors",3,"walk","She comes to you outside, with smells and squirrels around.",[
+["Fenced yard, no action","Long leash clipped to a harness. Let her sniff, call once, back away. Pay with real chicken."],
+["Away from a smell","Call while she's sniffing something mild. If she comes, treat, then let her go back to it."],
+["Quiet park","Long leash again, about fifteen feet out. Call once and pay big."]],
+"Keep her on the long leash until this is close to perfect in many places. Follow your local leash rules."],
+["settle","Settle anywhere",3,"down","She can relax beside you at a park bench or patio.",[
+["At home","Bring a mat. Leash on, sit in a chair. Treat quietly each time she relaxes on the mat."],
+["Porch or driveway","Same mat, a little more to look at. Five minutes, then leave."],
+["Park bench","Pick a quiet time and stay far from the action. Leave while she's still doing well."]],
+"Short visits win. If she can't eat a treat, she's too stressed. Move farther away or go home."],
+["care","Handling and nails",1,"sit","She lets you touch her paws, ears and mouth, so vet visits and nail trims stop being a fight.",[
+["Chin in your hand","Hold your palm out flat with a treat behind it. When her chin rests on your palm, yes and treat."],
+["Shoulder to paw","Touch her shoulder, yes, treat. Work down to the elbow, the wrist, then the paw."],
+["Meet the clippers","Set them on the floor and pay her for looking. Then touch them to her leg and pay."],
+["One nail","Hold one toe for two seconds and pay. When that's easy, trim the very tip of one nail, give her a pile of treats, and quit."]],
+"If she pulls away, let her and make it easier. That's her telling you it's too much. If you're unsure where to cut, have your vet show you."],
+["heel","Heel",4,"walk","She walks with her shoulder even with your left leg, eyes on you, until you release her.",[
+["Find the spot","Use a treat to bring her to your left side, facing forward, shoulder even with your leg. Yes, and treat right there."],
+["Hold the spot","Take one step, stop, and pay only if she's still lined up. Do it five times, facing a new direction each time."],
+["Ten steps","Say heel and walk ten steps in a straight line. Pay her at your left leg."],
+["Turns and speed","Add a left turn, a right turn, a slow walk and a jog. Pay the best moments."]],
+"Heel takes real focus, so keep it to a minute or less. The rest of the walk should be loose leash and sniffing."],
+["chain","Work for one treat",4,"sit","She does several things for one reward, so you stop needing a treat every time.",[
+["Two for one","Ask for sit, then down. Yes and treat only after the second one."],
+["Three for one","Sit, down, sit. Praise each one, pay the last."],
+["Keep her guessing","Pay after two, then four, then one, then three. Mix it up so she never knows which one pays."]],
+"Only do this with skills she already gets right every time. New skills still get paid every time."],
+["dist","Commands from far away",4,"down","She sits and lies down when you're across the yard, not just in front of you.",[
+["Five feet","Stand five feet away and ask for sit or down. Walk back to her to pay."],
+["Fifteen feet","Same thing on a long leash. If she walks to you instead of doing it, go back to five feet."],
+["Thirty feet","Fenced yard or long leash. One command, wait three seconds, then go pay her."],
+["Fifty feet, fenced","Work up to fifty feet in a fenced area. That's the usual limit in the Air Force manual for off leash work."]],
+"Always return to her to pay. If the treat comes when she walks to you, she'll creep forward every time."],
+["halt","Stop on the run",4,"down","She drops into a down while she's moving. It can stop her before she reaches a street.",[
+["From a walk","Walk together, say down, and stop. Yes when her elbows hit."],
+["Coming toward you","Call her from ten feet. Halfway, say down and raise your palm. Pay her where she lands."],
+["Long leash, faster","Same thing at a trot from twenty feet, on a long leash."]],
+"Use it once for every five normal recalls. Do it too much and she'll slow down every time you call."],
+["look","Calm around other dogs",4,"stand","She notices another dog, then checks in with you.",[
+["Way back","Find a spot where she can see a dog and stay relaxed. The moment she glances at it, yes and treat."],
+["She checks in","Wait a beat after she looks. When she turns back to you by herself, yes and pay big."],
+["Ten steps closer","Move a little closer and repeat. If she stares, stiffens or won't eat, back up."],
+["Walk past","Pass a calm dog with you in between. Treat at your leg the whole way by."]],
+"Distance is your tool. If she's barking or lunging, you're too close. If it doesn't improve, get a trainer."],
+["away","Out of sight",4,"down","She stays calm and holds position while you're gone.",[
+["One second gone","Ask for down and stay. Step behind a door and come right back. Pay her."],
+["Ten seconds","Add a second or two at a time. Always come back before she gets up."],
+["Three minutes with a friend","A friend holds the leash while you leave the room. Calm is the goal here, not a perfect down."]],
+"If she drools, cries or tears things up when you leave, that's distress and not disobedience. Talk to your vet."],
+["switch","On and off switch",5,"stand","She goes from full speed to calm when you ask. Working dogs live on this one.",[
+["Ready, play, stop","Say ready and play tug for ten seconds. Go still, say drop it, and trade for a treat."],
+["Ask for a sit","Same thing, then ask for sit after she lets go. Ready starts the game again."],
+["Settle in between","Play twenty seconds, then ask for down and wait until her body softens. Then ready."]],
+"Calm is what restarts the game. If she can't come down, the rounds are too long or too wild."],
+["fetch","Bring it",5,"stand","She brings an object and puts it in your hand.",[
+["Take it","Hold out a toy. Yes when she puts her mouth on it, then trade."],
+["Short toss","Toss it three feet. When she picks it up, back away so she follows. Trade."],
+["To your hand","Put your hand under her mouth and ask for drop it. Pay only when it lands in your hand."],
+["By name","Always call one toy by its name. Then put it next to a boring object and ask for it."]],
+"Stop while she still wants more. Two toys help if she likes to run off with the first one."],
+["scent","Find it",5,"stand","She searches a space with her nose. Ten minutes of this can tire her more than a walk.",[
+["One box","Drop a strong smelling treat in an open box while she watches. Say find it. Let her eat it from the box."],
+["Three boxes","Three boxes, one with a treat. Let her work it out. Add a bonus treat at the right box."],
+["Hide a box","She waits in another room. Hide the box in plain sight on the floor, then bring her in and say find it."],
+["Whole room","Hide it behind a chair or on a low shelf. Stay quiet and let her nose do it."]],
+"Don't point or help. Once she loves the game you can move to a scent like birch in a tin, the way sport dogs train."],
+["seek","Find a person",5,"walk","She tracks down someone who's hiding. It's a family version of a building search.",[
+["In plain sight","A helper shows a treat, walks ten feet off and stands there. Say find them. The helper pays her."],
+["Behind a door","The helper ducks behind an open door while she watches. Send her."],
+["Another room","She doesn't see where they go. Send her and stay quiet while she searches."],
+["Outside","Fenced yard or long leash. Have the helper hide upwind, so the breeze carries their smell to her."]],
+"The person who's found throws the party. No helper? Put her in a stay and hide yourself."],
+["hup","Obstacles",5,"walk","She goes over, onto and through things with confidence.",[
+["Pole on the ground","Lay a broom on grass. Walk over it together, say hup as she steps across, and pay."],
+["Low jump","Raise it a few inches, on something that falls if she bumps it. Say hup."],
+["Up and hold","Use a wide, solid, low platform. Hup onto it, hold two seconds, pay, then walk off."],
+["Put it together","Jump, platform, then back to heel. Pay at the end."]],
+"Wait until she's at least 15 months, and longer for giant breeds. Stay below elbow height, on grass. Never pull her over anything."],
+["fit","Strength and balance",5,"stand","Simple body work that keeps her strong and helps her know where her feet are.",[
+["Paws up","Front feet on a low sturdy step. Hold three seconds, pay, and step down."],
+["Figure eights","Lead her in slow figure eights around two cones or your legs. Three each way."],
+["Back up","Step toward her so she walks backward two steps. Yes. Build to ten feet."]],
+"Walk two or three minutes before and after. Skip this if she's limping or sore, and ask your vet first if she's a senior."]
+].map(a=>({id:a[0],name:a[1],st:a[2],pose:a[3],goal:a[4],steps:a[5],watch:a[6]}));
+// picture for each step: pose, then what is in the scene
+const SC={marker:["sit nose say=yes","stand rest say=yes","sit rest say=yes"],name:["stand rest say=Name!","stand rest toy say=Name!","stand far rest say=Name! d=10_feet"],
+sit:["sit up","sit up2","sit up2 say=sit","sit rest say=sit"],down:["down floor","down floor2","down floor2 say=down","down rest say=down"],
+free:["walk rest treat say=free","walk rest say=free","sit nose say=free"],stay:["sit palm say=stay","sit palm d=10_seconds","sit palm far d=1_step","sit palm far d=10_feet"],
+come:["stand floor say=come","walk far rest say=come back","walk far rest door say=come","sit collar"],drop:["stand nose toy","stand rest toy say=drop_it","stand nose toy"],
+leave:["sit fist","sit nose say=leave_it","sit rest treat say=leave_it","walk rest leash treat say=leave_it"],leash:["stand leash nose","walk leash rest d=1_step","walk leash rest d=10_steps","walk leash rest out tree"],
+place:["stand bed rest","down bed floor","stand point bed2 say=place","down bed far rest d=2_minutes"],door:["sit leash door point","sit leash ajar point","sit leash open palm d=count_to_3"],
+greet:["stand far rest open","sit leash rest guest","sit nose open guest"],proof:["sit up2 say=clap!","sit palm toy d=10_feet far","sit leash palm open","sit leash palm out tree"],
+recall:["walk far out fence rest say=come","walk far out tree rest say=come","walk far out tree rest d=15_feet"],settle:["down bed leash rest","down bed leash out rest","down bed leash out tree rest"],
+care:["sit collar say=chin","sit collar d=paws","sit rest say=clippers","sit collar d=1_nail"],heel:["stand leash nose","sit leash nose d=1_step","walk leash rest say=heel d=10_steps","walk leash rest out d=turns"],chain:["down rest say=sit,_down","sit rest say=1,_2,_3","sit nose say=surprise"],
+dist:["sit rest say=sit d=5_feet","down far out palm say=down d=15_feet","sit far out palm d=30_feet","down far out fence palm d=50_feet"],halt:["down leash rest say=down","down far palm say=down d=halfway","down far out palm say=down d=20_feet"],
+look:["stand leash out dog2 rest say=yes","sit leash out dog2 nose","walk leash out dog2 rest d=closer","walk leash out dog2 nose"],away:["down open hid d=1_second","down open hid d=10_seconds","down leash guest open hid"],
+switch:["stand tug say=ready","sit toy rest say=sit","down toy rest d=wait_for_calm"],fetch:["stand tug","walk toy far rest d=3_feet","stand tug say=drop_it","stand toy box rest say=get_ball"],
+scent:["stand box rest say=find_it","stand box3 rest say=find_it","walk far box hid2","walk box chair hid2 say=find_it"],seek:["walk far nose say=find_them d=10_feet","walk open hid d=","walk door hid2 d=another_room","walk out tree hid3 d=wind_→"],
+hup:["walk pole out rest say=hup","walk hurdle out rest say=hup","stand plat out palm d=2_seconds","walk hurdle plat2 out rest"],fit:["stand step nose d=3_seconds","walk cones out rest","stand rest say=back d=←_back"]};
+const by=Object.fromEntries(L.map(l=>[l.id,l]));
+const FIX=[
+["She pulls on the leash",["Stop walking the second the leash gets tight. Move again when it goes slack.","Treat at your knee every few steps while she's beside you.","A harness that clips at the chest makes it easier while you teach."],"leash"],
+["She jumps on people",["Turn away and go quiet. No pushing, no talking, no eye contact.","The second four paws land, say yes and pet or treat her down low.","Ask for sit before she gets the chance to jump."],"greet"],
+["She won't come when called",["Stop calling when you know she'll ignore you. Go get her.","Use much better treats. Outside, dry kibble can't compete with a squirrel.","Go back indoors, win five in a row, then try the yard on a long leash."],"come"],
+["She barks at the window or door",["Block the view with film or a closed curtain so she rehearses it less.","When you hear the first bark, say yes to any pause and drop a treat on her bed.","Teach place, then practice it with a pretend doorbell."],"place"],
+["She chews my stuff",["Pick up what you don't want chewed. Use baby gates when you can't watch.","Give her legal chews every day and swap them around.","Trade, don't chase. Chasing turns it into a game."],"drop"],
+["She mouths or nips when playing",["Stop the game the moment teeth touch skin. Stay still for ten seconds.","Bring a toy to every play session so she has something to bite.","Rough play that keeps ending in nips means she's too wound up. Take a break."],"leave"],
+["She has accidents inside",["Take her out after waking, eating and playing, then reward right after she goes outside.","Clean indoor spots with an enzyme cleaner so the smell is gone.","Never scold after the fact. If she was house trained and this is new, call your vet."],null],
+["She bolts out the door",["Keep a leash by the door and clip it on first, every time.","Use a baby gate as a second barrier while you're teaching.","Practice the door lesson when you have nowhere to be."],"door"],
+["She only listens when I have food",["Get the treat out of your hand early. It should appear after she does it, not before.","Pay with life too. The door opens, the ball flies, the walk starts.","Once a skill is solid, treat some of the good ones instead of every one."],"sit"]];
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const $=i=>document.getElementById(i),KEY="dogtrain1";
+// ---------- storage: M holds documents by key; dirty lists what has not reached the account yet
+let M={},dirty={},col=null,status="Connecting to your account";
+try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");M=o.M||{};dirty=o.dirty||{}}catch{}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({M,dirty}))}catch{stat("This browser is not letting the app save. Save a backup before you close it.")}};
+let busy=false;
+async function flush(){if(!col||busy)return;busy=true;
+ try{for(let k;k=Object.keys(dirty)[0];){const v=M[k],n=dirty[k];
+  if(v)await col.doc(k).set(JSON.parse(JSON.stringify(v)));else await col.doc(k).delete();
+  if(dirty[k]===n)delete dirty[k];local()}
+  stat("Saved to your account")}
+ catch{stat("Saved on this device. Will try your account again soon.");setTimeout(flush,15000)}
+ busy=false;if(Object.keys(dirty).length&&status[6]=="t")flush()}
+function stat(s){status=s;const e=$("stat");if(e)e.textContent=s}
+let seq=Date.now();
+function put(k,v){if(v)M[k]=v;else delete M[k];dirty[k]=++seq;local();flush()}
+const P=()=>({name:"Kita",cur:"marker",reps:[],...M.profile});
+const setP=o=>put("profile",{...P(),...o});
+const les=id=>({step:0,done:false,...M["les-"+id]});
+const logs=()=>Object.entries(M).filter(e=>e[0].startsWith("log-")).map(([k,v])=>({k,...v})).sort((a,b)=>b.t-a.t);
+// ---------- dog picture
+const COAT={tan:["#d0924f","#a8692f","#f6dfba"],black:["#3d3d45","#26262c","#b98a5a"],brown:["#80502f","#5e371d","#b98457"],cream:["#f3e4c6","#d8bf92","#fffaf0"],gray:["#8b94a3","#666f7f","#dde1e8"],white:["#f7f5f0","#cfc8bc","#ffffff"]};
+function dog(pose,raw){
+ const [c,s,l]=COAT[(M.survey||{}).coat]||COAT.tan,d="#2a1a12",up=(M.survey||{}).ears=="up";
+ const head=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-30 22 Q-24 62 -46 78 L6 84 Q8 52 14 30Z" fill="${c}"/><path d="M-37 54 Q-14 70 9 58 L8 70 Q-15 82 -42 67Z" fill="#e8432e"/><circle cx="-10" cy="78" r="7" fill="#e2f24f"/><path d="M-34 0 Q-32 -36 4 -36 Q30 -35 36 -12 L62 -4 Q72 2 68 14 Q62 28 40 29 L6 34 Q-32 34 -34 0Z" fill="${c}"/><path d="M30 6 Q44 -4 62 -4 Q72 2 68 14 Q62 28 40 29 L18 32 Q20 14 30 6Z" fill="${l}"/><path d="M36 21 Q50 23 60 16" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="65" cy="0" rx="8" ry="6.500" fill="${d}"/><circle cx="21" cy="-9" r="5" fill="${d}"/><circle cx="22.500" cy="-11" r="1.600" fill="#fff"/>${up?`<path d="M-30 -16 Q-32 -58 -18 -72 Q0 -54 2 -30Z" fill="${s}"/><path d="M-22 -24 Q-22 -48 -16 -58 Q-6 -46 -6 -30Z" fill="${l}"/>`:`<path d="M-10 -34 Q-44 -34 -46 4 Q-46 30 -28 32 Q-12 26 -8 -4Z" fill="${s}"/>`}</g>`;
+ const leg=(x,y,h,f,sk=0)=>`<path d="M${x} ${y} L${x+22} ${y} L${x+20+sk} ${y+h-8} Q${x+34+sk} ${y+h-8} ${x+34+sk} ${y+h} L${x+sk} ${y+h}Z" fill="${f}"/>`;
+ let b;
+ if(pose=="sit")b=`<path d="M92 214 Q50 222 38 190" stroke="${s}" stroke-width="15" fill="none" stroke-linecap="round"/>${leg(172,140,92,s)}<path d="M88 226 Q72 160 128 116 Q168 92 196 112 Q214 142 196 184 Q170 226 88 226Z" fill="${c}"/><path d="M182 112 Q212 128 200 168 Q188 160 182 112Z" fill="${l}"/>${leg(184,140,92,c)}<path d="M92 222 Q84 170 126 168 Q160 172 154 220 L176 222 Q180 232 170 232 L100 232Z" fill="${s}"/>${head(196,70)}`;
+ else if(pose=="down")b=`<path d="M62 214 Q28 222 14 198" stroke="${s}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M58 230 Q48 178 104 172 Q164 164 206 178 Q222 200 208 230Z" fill="${c}"/><path d="M190 214 L262 214 Q272 222 266 232 L186 232Z" fill="${l}"/><path d="M62 230 Q56 188 94 186 Q128 190 124 222 L150 222 Q156 232 146 232 L68 232Z" fill="${s}"/>${head(206,122)}`;
+ else{const w=pose=="walk"?1:0;b=`<path d="M66 128 Q36 112 40 74" stroke="${s}" stroke-width="15" fill="none" stroke-linecap="round"/>${leg(w?92:86,150,82,s,w?-26:0)}${leg(w?170:166,150,82,s,w?28:0)}<path d="M58 160 Q50 112 100 110 L190 108 Q222 118 214 156 Q200 178 150 170 Q116 164 96 178 Q64 184 58 160Z" fill="${c}"/><path d="M196 114 Q222 128 210 160 Q198 156 196 114Z" fill="${l}"/>${leg(62,150,82,c,w?16:0)}${leg(190,150,82,c,w?-14:0)}${head(212,68)}`}
+ if(raw)return b;
+ return `<svg viewBox="0 0 300 250" role="img" aria-label="Dog, ${({sit:"sitting",down:"lying down",walk:"walking",stand:"standing"})[pose]}"><ellipse cx="150" cy="234" rx="146" ry="11" fill="#0003"/>${b}</svg>`}
+function scene(id,i){
+ const t=SC[id][i].split(" "),has=x=>t.includes(x),val=x=>(t.find(y=>y.startsWith(x+"="))||"").slice(x.length+1).replace(/_/g," ").replace("Name",P().name);
+ const pose=t[0],far=has("far"),k=far?.52:.78,G=232,dx=has("tug")?26:14,lift=has("plat")||has("step")?22:0,ox=X=>dx+X*k,oy=Y=>G-lift-(232-Y)*k,px=far?424:372,out=has("out");
+ const nose={sit:[268,74],down:[278,126]}[pose]||[284,72],col={sit:[186,146],down:[196,198]}[pose]||[202,144];
+ const N=[ox(nose[0])+10,oy(nose[1])+4],C=[ox(col[0]),oy(col[1])],sh=[px-14,104];
+ const H=has("nose")&&!far||has("fist")||has("tug")?[N[0]+(has("tug")?34:4),N[1]+4]:has("up")||has("up2")?[N[0]-14,N[1]-46]:has("floor")||has("floor2")?[N[0]+22,214]:has("palm")?[px-70,96]:has("point")?[px-72,132]:has("collar")?[C[0]+24,C[1]]:has("nose")?[px-52,112]:[px-20,164];
+ const bg=out?["#bfe3f2","#6cb56f"]:["#f8e9cb","#d2a875"],B=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,ball=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#e2f24f" stroke="#9aa81f" stroke-width="2"/>`,bone=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#8a3b1c"/>`,crate=x=>`<path d="M${x} 206h44l-5 28h-34Z" fill="#b57a3f"/><path d="M${x} 206h44l-1 7h-42Z" fill="#8a5828"/>`;
+ let a=B(0,0,480,270,bg[0])+B(0,214,480,56,bg[1]);
+ if(has("tree"))a+=B(262,120,14,96,"#80593a")+'<circle cx="268" cy="96" r="44" fill="#3f8f55"/><circle cx="292" cy="118" r="28" fill="#357c49"/>';
+ if(has("fence"))for(let x=8;x<480;x+=34)a+=`<path d="M${x} 216V150l10-12 10 12v66Z" fill="#fff"/>`;if(has("fence"))a+=B(0,172,480,8,"#e4e4dc");
+ if(has("door")||has("ajar")||has("open")){a+=B(388,40,84,176,"#8a5828");a+=has("door")?B(395,47,70,169,"#c98f55")+'<circle cx="404" cy="134" r="5" fill="#f3d14a"/>':B(395,47,70,169,"#bfe3f2")+B(395,186,70,30,"#6cb56f")+(has("ajar")?B(405,47,60,169,"#c98f55"):`<path d="M465 47l10 -8v182l-10 -5Z" fill="#c98f55"/>`)}
+ if(has("chair"))a+=B(330,120,10,96,"#6b4a2d")+B(330,160,70,12,"#8a5e3a")+B(390,166,9,50,"#6b4a2d");
+ if(has("dog2"))a+=`<g transform="translate(476 118) scale(-.4 .42)">${dog("stand",1)}</g>`;
+ if(has("bed"))a+=`<ellipse cx="${ox(140)}" cy="234" rx="${148*k}" ry="15" fill="#2f6fae"/>`;if(has("bed2"))a+='<ellipse cx="268" cy="236" rx="46" ry="11" fill="#2f6fae"/>';
+ if(has("plat")||has("step"))a+=has("step")?B(ox(168),210,96,24,"#7c5a3b",4):B(ox(30),210,230*k,24,"#7c5a3b",4);
+ if(has("plat2"))a+=B(300,216,56,18,"#7c5a3b",4);
+ const man=(x,shirt,skin,h,flip)=>`<g>${B(x-17,166,14,64,"#2b3550",4)}${B(x+3,166,14,64,"#222b42",4)}${B(x-24,226,22,9,"#fff",4)}${B(x-2,226,22,9,"#fff",4)}<path d="M${x-22} 172V100q0-18 22-18t22 18v72Z" fill="${shirt}"/>${B(x-6,68,12,18,skin)}<circle cx="${x}" cy="54" r="19" fill="${skin}"/><path d="M${x-19} 52q0-22 19-22t19 22q-8-9-19-9t-19 9Z" fill="#241812"/><circle cx="${x-10}" cy="55" r="2.200" fill="#241812"/>${h?`<path d="M${x-14} 104L${h[0]} ${h[1]}" stroke="${shirt}" stroke-width="13" stroke-linecap="round"/><path d="M${x-14+(h[0]-x+14)*.6} ${104+(h[1]-104)*.6}L${h[0]} ${h[1]}" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1]}" r="8" fill="${skin}"/>`:""}</g>`;
+ const hid=has("hid"),h2=has("hid2"),h3=has("hid3");
+ if(has("guest"))a+=man(has("nose")?436:hid?330:440,"#8b4fa3","#d9a47a",hid?[318,164]:[(has("nose")?420:424),164]);
+ if(hid)a+=`<g opacity=".95">${man(430,"#e8573f","#8d5a3a",null)}</g>`+B(376,40,52,176,"#c98f55");
+ if(h3)a+=`<g transform="translate(24 0)">${man(268,"#e8573f","#8d5a3a",null)}</g>`+B(262,120,20,96,"#80593a")+'<circle cx="268" cy="96" r="44" fill="#3f8f55"/>';
+ a+=`<g transform="translate(${dx} ${G-lift-232*k}) scale(${k})">${dog(pose,1)}</g>`;
+ if(has("leash")){const e=has("guest")&&hid?[318,164]:has("palm")||has("point")||has("nose")?[px-18,160]:H;a+=`<path d="M${C[0]+6} ${C[1]}Q${(C[0]+e[0])/2} ${Math.max(C[1],e[1])+44} ${e[0]} ${e[1]}" stroke="#d63a26" stroke-width="4" fill="none"/>`}
+ if(!hid&&!h2&&!h3)a+=man(px,"#e8573f","#8d5a3a",H);
+ if(has("palm"))a+=`<path d="M${H[0]-5} ${H[1]+8}v-26M${H[0]} ${H[1]+8}v-30M${H[0]+5} ${H[1]+8}v-26" stroke="#8d5a3a" stroke-width="5" stroke-linecap="round"/>`;
+ if(has("nose")||has("up")||has("floor"))a+=bone(H[0]-8,H[1]-2);if(has("treat"))a+=bone(284,226)+bone(298,230);
+ if(has("tug"))a+=`<path d="M${N[0]-10} ${N[1]+8}L${H[0]} ${H[1]}" stroke="#2f6fae" stroke-width="10" stroke-linecap="round"/>`;
+ if(has("toy"))a+=ball(far?ox(330):290,224);if(has("box"))a+=crate(h2?250:262);if(has("box3"))a+=crate(218)+crate(268)+crate(400);
+ if(has("pole"))a+=B(248,226,86,7,"#fff",3)+B(276,226,20,7,"#e8432e");if(has("hurdle"))a+=B(262,190,6,44,"#fff")+B(296,190,6,44,"#fff")+B(258,202,48,7,"#e8432e",3);
+ if(has("cones"))a+=[250,310].map(x=>`<path d="M${x} 236l12-36 12 36Z" fill="#f2762e"/>`).join("");
+ const sy=val("say"),dd=val("d"),bx=far?300:has("up")||has("up2")?300:250;
+ if(sy){const w=sy.length*12.500+30,x=Math.min(bx,(hid||h2||h3?360:px-34)-w);a+=`<rect x="${x}" y="14" width="${w}" height="38" rx="19" fill="#fff"/><path d="M${x+w-26} 48l22 16-6-22Z" fill="#fff"/><text x="${x+w/2}" y="40" text-anchor="middle" font-size="21" fill="#14271d">${E(sy)}</text>`}
+ if(dd)a+=`<rect x="${240-dd.length*5.500-14}" y="242" width="${dd.length*11+28}" height="25" rx="12" fill="#14271d"/><text x="240" y="260" text-anchor="middle" font-size="18" fill="#fff">${E(dd)}</text>`;
+ return `<svg class="sc" viewBox="0 0 480 270" role="img" aria-label="Picture of this step: ${E(by[id].steps[i][0])}">${a}</svg>`}
+// ---------- survey and plan
+const Q=[
+["age","one","How old is she?",[["pup","Under 6 months"],["teen","6 to 15 months"],["adult","15 months to 3 years"],["prime","3 to 7 years"],["senior","8 or older"]]],
+["type","one","What kind of dog is she?",[["sport","Retriever, spaniel, pointer"],["herd","Shepherd, Malinois, collie, heeler"],["guard","Rottweiler, Doberman, mastiff, corso"],["bully","Pit bull, bully, terrier"],["north","Husky, malamute"],["hound","Beagle, coonhound, other hound"],["toy","Small companion"],["mix","Mix, or not sure"]],"If she's a mix, pick the one she acts like most."],
+["hard","many","What are the hard parts right now?",[["leash","Pulls on the leash"],["come","Won't come when called"],["greet","Jumps on people"],["place","Barks a lot"],["settle","Can't calm down"],["look","Loses it around other dogs"],["leave","Grabs things she shouldn't"],["door","Bolts out the door"],["away","Struggles when left alone"],["chain","Only listens for food"]]],
+["goal","many","What do you want out of her?",[["home","Calm, easy house dog"],["walks","Great walks anywhere"],["free","Off leash control"],["work","Working dog skills"],["fit","Fit and athletic"],["social","Good around people and dogs"]]],
+["time","one","How much can you train on a normal day?",[["5","5 minutes"],["10","10 minutes"],["20","20 minutes or more"]]],
+["me","many","What are you working with?",[["noyard","No fenced yard"],["solo","No one to help me"],["body","Sore back or knees"],["short","I lose patience"],["skip","I miss days"],["new","First dog I've trained"]],"Be honest. The plan works around it."]];
+const SK=["sit","down","stay","come","leash","leave","place","drop"];
+const NEED={care:["marker"],name:["marker"],sit:["marker"],down:["sit"],free:["sit"],stay:["free"],come:["name"],drop:["marker"],leave:["marker"],leash:["name"],place:["down"],door:["stay"],greet:["sit"],proof:["stay"],recall:["come"],settle:["down"],heel:["leash"],chain:["sit","down"],dist:["stay","down"],halt:["down","come"],look:["name","leash"],away:["stay"],switch:["drop"],fetch:["drop"],scent:["marker"],seek:["stay"],hup:["leash"],fit:["marker"]};
+const GOAL={home:["place","settle","door","away"],walks:["leash","heel","look","leave"],free:["recall","dist","halt","proof"],work:["heel","dist","scent","seek","hup","switch"],fit:["fit","hup","fetch"],social:["greet","look","settle","care"]};
+const TYPE={sport:["fetch","scent","They were bred to find things and carry them back. Pay her with a thrown toy as often as food.","Everything and everyone is exciting, so calm hellos take extra work."],
+herd:["dist","switch","Quick learners who love having a job and working at a distance. Give her new things to solve every week.","They notice every movement and can stay wound up. Teach the off switch as seriously as sit."],
+guard:["heel","look","Steady, strong and loyal. She'll do best with calm, clear, consistent handling.","They can be wary of strangers. Lots of relaxed exposure from a distance matters more than fancy obedience."],
+bully:["switch","scent","Strong, people loving and all in on play. Tug is one of the best rewards you have.","They go from zero to a hundred fast. Keep play rounds short, with a settle in between."],
+north:["fit","leash","Built to run and pull all day. Burn some energy first, then train.","They're independent and love to roam. Treat a long leash as permanent until recall is proven."],
+hound:["scent","seek","Her nose runs the show. Search games will build more focus than drills will.","A good smell beats your voice. Use smelly treats and let sniffing be a reward."],
+toy:["scent","place","Just as smart as the big ones, with a smaller stomach. Use tiny crumbs for treats.","People let small dogs get away with things. Hold her to the same rules, and keep jumps very low."],
+mix:["scent","fetch","Watch what she does with free time. Chasing, sniffing, carrying and tugging each tell you what to pay her with.","You'll learn her pattern as you log rounds. Retake the survey when it's clear."]};
+const AGE={pup:"Her attention is short. Keep rounds to a minute or two, meet new people and places gently, and skip jumping. Ask your vet about safe places before her shots are done.",
+teen:"This is adolescence. She may act like she forgot everything. Go back a step, keep paying, and hold off on jumping until at least 15 months.",
+adult:"Most dogs have their full size by now, and social maturity lands somewhere between one and three years old. She can learn every lesson in here, including off leash work, scent games and obstacles.",
+prime:"She's in her best working years. She can learn every lesson here. Old habits just take more repetitions.",
+senior:"She can still learn all of it. Keep surfaces soft, skip jumping, and see your vet if she suddenly slows down or stops responding."};
+const ME={noyard:"No yard: use a 20 to 30 foot long leash at an empty field for come and distance work.",solo:"No helper: for greetings, practice with yourself coming in the door. For search games, put her in a stay and hide yourself.",body:"Sore back or knees: feed from a long spoon, use a raised bed for place, and train from a chair when you can.",short:"Patience: two misses in a row means make it easier. If you feel it rising, ask for one easy sit, pay, and quit.",skip:"Missed days: tie one round to something you already do, like right before her dinner. Two rounds a week still moves her forward.",new:"First dog: watch your timing before anything else. Yes has to land the moment she does it."};
+// jumping waits until 15 months, so Obstacles stays shut until the survey gives a grown age
+const locked=id=>id=="hup"&&!["adult","prime","senior"].includes(SV().age);
+const SV=()=>({age:"",type:"",hard:[],goal:[],time:"",me:[],sk:{},...M.survey});
+function queue(){const v=SV(),w={},why={},add=(id,n,t)=>{w[id]=(w[id]||0)+n;why[id]??=t};
+ v.hard.forEach(id=>{const o=Q[2][3].find(x=>x[0]==id)[1];add(id,40,"Because you said: "+o[0].toLowerCase()+o.slice(1)+".");if(id=="come")add("recall",22,"Takes her recall outside.");if(id=="settle")add("switch",24,"Teaches her how to come down.")});
+ v.goal.forEach(g=>GOAL[g].forEach((id,i)=>add(id,26-i*3,"For your goal: "+Q[3][3].find(x=>x[0]==g)[1].toLowerCase()+".")));
+ if(TYPE[v.type])TYPE[v.type].slice(0,2).forEach(id=>add(id,14,"A natural fit for her type."));
+ const skip=id=>locked(id)||id=="hup"&&v.age=="senior"||v.age=="pup"&&by[id].st>3&&id!="scent";
+ const out=[],go=(id,p)=>{if(out.includes(id)||les(id).done||skip(id))return;(NEED[id]||[]).forEach(n=>go(n,id));if(p)why[id]??="Gets her ready for "+by[p].name.toLowerCase()+".";out.push(id)};
+ go("marker");L.map((l,i)=>[l.id,(w[l.id]||0)-l.st*7-i*.1]).sort((a,b)=>b[1]-a[1]).forEach(x=>go(x[0]));
+ return out.map(id=>({id,why:why[id]||(id=="marker"?"Everything else is built on this one.":by[id].goal)}))}
+const LV=[["Good family dog","Based on the AKC Canine Good Citizen test. Most healthy adult dogs can get here.",["Sits politely while someone pets her","Lets you brush her and lift each front foot","Walks on a loose leash through turns and stops","Walks past three people without jumping","Stays while you walk 20 feet away and back","Comes from 10 feet away","Passes another dog with only a glance","Recovers fast when a chair drops","Stays calm with a friend for 3 minutes while you're gone"]],
+["Good anywhere","Based on the AKC Community Canine test.",["Leaves food on the floor when told","Sits and stays near two other dogs","Comes from 20 feet with distractions around","Waits at a doorway until you call her through","Walks past other dogs without pulling","Stays polite when someone walks up carrying a bag"]],
+["Off leash control","In a fenced area. The 50 foot and 3 minute marks are the Air Force manual standard.",["Heels for one minute with no leash","Sits and lies down from 50 feet away on one command","Holds a stay for 3 minutes","Drops into a down while running to you","Turns away from a thrown toy when told"]],
+["Working dog skills","A family version of what military dogs practice.",["Finds a hidden treat anywhere in a room","Finds a person hiding in the house","Does a jump, a platform and a heel in one run","Goes from hard play to a calm down within a minute","Does five commands for one reward"]]];
+const chip=(n,k,x,on)=>`<label class="chip"><input type="${k=="one"?"radio":"checkbox"}" name="${n}" id="${n}-${x[0]}" value="${x[0]}" ${on?"checked":""}><span>${x[1]}</span></label>`;
+let edit=false;
+function plan(){const v=SV(),n=P().name;if(!v.ok||edit)return `<header class="hero"><div class="w"><div class="t"><h1>Let's build ${E(n)}'s plan</h1><p>Answer what you can. It takes about two minutes, and you can change it any time.</p></div>${dog("sit")}</div></header><section class="w sec survey"><label for="dname" style="max-width:360px"><b class="q">What's her name?</b><input id="dname" maxlength="30" autocomplete="off" value="${E(nameD??n)}"></label>
+${Q.slice(0,2).map(q1).join("")}
+<fieldset><legend>What can she do today?</legend><div class="sk">${SK.map(id=>`<div role="group" aria-label="${by[id].name}"><b>${by[id].name}</b><div class="chips">${[["0","No"],["1","Sometimes"],["2","Every time"]].map(x=>chip("sk-"+id,"one",x,(v.sk[id]??"")===x[0])).join("")}</div></div>`).join("")}</div></fieldset>
+${Q.slice(2).map(q1).join("")}
+<fieldset><legend>Make the pictures look like her</legend><div class="chips">${[["tan","Tan"],["black","Black"],["brown","Brown"],["cream","Cream"],["gray","Gray or blue"],["white","White"]].map(x=>chip("coat","one",x,(v.coat||"tan")==x[0])).join("")}</div><div class="chips">${[["flop","Floppy ears"],["up","Pointy ears"]].map(x=>chip("ears","one",x,(v.ears||"flop")==x[0])).join("")}</div></fieldset>
+<div><button class="go big" data-a="build">Build the plan</button></div><p id="serr" role="alert"></p></section>`;
+ const q=queue(),T0=TYPE[v.type]||TYPE.mix,lv=M.levels||{},tm=v.time||"5";
+ return `<header class="hero"><div class="w"><div class="t"><h1>${E(n)}'s plan</h1><p>${AGE[v.age]||AGE.prime}</p></div>${dog("stand")}</div></header>
+<section class="w sec"><h2>Teach these next, in this order</h2>${q.length?`<ol class="cards">${q.slice(0,6).map(x=>`<li><a href="#lesson-${x.id}">${scene(x.id,Math.min(les(x.id).step,by[x.id].steps.length-1))}<b>${by[x.id].name}</b></a><p>${E(x.why)}</p></li>`).join("")}</ol><div class="row"><button class="go" data-a="live" data-id="${q[0].id}">Train ${by[q[0].id].name.toLowerCase()} live</button><button data-a="practice" data-id="${q[0].id}">Start with ${by[q[0].id].name.toLowerCase()}</button><small class="soft">${q.length>6?q.length-6+" more lessons line up after these.":""}</small></div>`:"<p>She's learned every lesson in the plan. Work through the levels below.</p>"}</section>
+<section class="w sec pair"><div><h2>Your training day</h2><ul>${({5:["One five minute session on the lesson above.","On walks, pay her for checking in with you. It counts."],10:["Five minutes on the lesson above.","Five minutes later in the day on something she already knows, in a new spot."],20:["Five minutes on the lesson above.","Five minutes reviewing something she knows, in a harder place.","Five minutes of a job, like find it or bring it.","Five minutes of calm on her bed."]})[tm].map(x=>`<li>${x}</li>`).join("")}</ul>${v.me.length?`<h3>Working around your hard parts</h3><ul>${v.me.map(m=>`<li>${ME[m]}</li>`).join("")}</ul>`:""}</div><div><h2>What to know about her type</h2><p>${T0[2]}</p><p>${T0[3]}</p><p class="soft">Breed is a head start, not a rule. If she tells you different, believe her.</p></div></section>
+<section class="w sec"><h2>What a grown dog can do</h2><p>Tick these off as she earns them. Each one counts when she gets it right four times out of five, on different days. This is a home check, not the official test.</p><div class="cards lv">${LV.map((l,i)=>`<div><h3>${l[0]}</h3><small class="soft">${l[1]}</small>${l[2].map((x,j)=>`<label class="ck"><input type="checkbox" id="lv-${i}-${j}" ${lv[i+"-"+j]?"checked":""}><span>${x}</span></label>`).join("")}</div>`).join("")}</div></section>
+<section class="w sec"><h2>The military playbooks</h2><p>These are public. The app borrows their build order: short leash, then long leash, then off leash, adding time and distance slowly.</p><ul><li><a href="https://api.army.mil/e2/c/downloads/2026/10/01/7bd9c88f/k9h2f-handbook-2026-v3-final-compressed.pdf">Army Canine Holistic Health and Fitness Handbook, 2026</a>. The best read of the three. Three to five minute sessions, the word yes, warm ups and heat safety.</li><li><a href="https://webapp1.dlib.indiana.edu/virtual_disk_library/index.cgi/821003/FID3696/pubs/af/31/afman31-219/afman31-219.pdf">Air Force Military Working Dog Program, AFMAN 31-219</a>. Leash stages, the obstacle course, searching, reward schedules.</li><li><a href="https://www.bits.de/NRANEU/others/amd-us-archive/fm3-19-17(05).pdf">Army Military Working Dogs, FM 3-19.17</a>. How working teams train and get tested.</li></ul><p>The Air Force manual is from the 1990s and uses leash corrections. Those are left out here, because veterinary behavior experts advise against them. Bite and guard work is left out too. That needs a professional in person.</p><div><button data-a="retake">Change my answers</button></div></section>`}
+const q1=q=>{const v=SV()[q[0]];return `<fieldset><legend>${q[2]}</legend>${q[4]||q[1]=="many"?`<p class="soft">${q[4]||"Pick all that fit."}</p>`:""}<div class="chips">${q[3].map(x=>chip(q[0],q[1],x,q[1]=="one"?v==x[0]:v.includes(x[0]))).join("")}</div></fieldset>`};
+// ---------- timer
+const FULL=300;let T={left:FULL,end:0},beep=null;
+const left=()=>T.end?Math.max(0,Math.ceil((T.end-Date.now())/1000)):T.left;
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function ding(){try{[0,.25,.5].forEach(o=>{const n=beep.createOscillator(),g=beep.createGain(),t=beep.currentTime+o;n.frequency.value=880;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);n.connect(g).connect(beep.destination);n.start(t);n.stop(t+.22)})}catch{}}
+function tick(){if(T.end&&!left()){T={left:0,end:0};ding()}drawT()}
+function drawT(){if(!$("clock"))return;const s=left();$("clock").textContent=fmt(s);$("tgo").textContent=T.end?"Pause":s==0?"Reset":s<FULL?"Resume":"Start timer";$("tmsg").textContent=s==0?"Time. Ask for one easy thing she knows, treat it, and stop there.":"Five minutes is plenty. Stop early if she gets bored."}
+setInterval(tick,500);
+// ---------- views
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
+function week(){const have=new Set(logs().map(l=>dayKey(l.t))),out=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);out.push(`<span class="${have.has(dayKey(d))?"on":""}"><i></i>${d.toLocaleDateString("en-US",{weekday:"short"})}<b hidden>${have.has(dayKey(d))?" practiced":""}</b></span>`)}return `<div class="week" aria-label="Practice in the last seven days">${out.join("")}</div>`}
+const next=id=>{if(SV().ok){const q=queue().find(x=>x.id!=id);return q&&by[q.id]}const i=L.findIndex(l=>l.id==id);return [...L.slice(i+1),...L.slice(0,i)].find(l=>!les(l.id).done&&!locked(l.id))};
+let note="",nameD=null;
+const verdict=(l,i,h)=>{const last=i==l.steps.length-1;return h==5?["Five for five. Move up.",last?"That was the last step. Mark this lesson learned.":"She's ready for the next step: "+l.steps[i+1][0].toLowerCase()+".",last?"Finish lesson":"Go to next step"]:h>=3?[h+" out of 5. Stay here.","She's getting it but isn't solid yet. Run the same step again.","Run it again"]:[h+" out of 5. Make it easier.",i?"Drop back one step, win a few, then come back up.":"Move to a quieter room, use a better treat, or take a break and try later.",i?"Go back a step":"Try again"]};
+function today(){const p=P(),l=by[p.cur]||L[0],s=les(l.id),i=Math.min(s.step,l.steps.length-1),r=p.reps,h=r.filter(x=>x).length,last=i==l.steps.length-1;
+ let v="";
+ if(r.length==5){const a=verdict(l,i,h);
+  v=`<div class="say" id="verdict" tabindex="-1"><h3>${a[0]}</h3><p>${a[1]}</p><label for="note">Note, if you want one<input id="note" value="${E(note)}" maxlength="200" autocomplete="off"></label><div class="row"><button class="dk" data-a="next">${a[2]}</button><button class="plain" data-a="undo">Undo last try</button></div></div>`}
+ return `<header class="hero"><div class="w wide"><div class="t"><p>${E(p.name)}'s lesson today</p><h1>${l.name}</h1><p>${l.goal}</p></div>${scene(l.id,i)}</div></header>
+ <section class="w sec do"><div><p class="soft">Step ${i+1} of ${l.steps.length}</p><h2>${l.steps[i][0]}</h2><p class="how">${l.steps[i][1]}</p><div><a class="btn go" href="#live">Train live</a></div><p class="soft">Live mode fills the screen, reads the steps out loud and runs the clock while you work with her.</p>
+ <div class="reps" role="img" aria-label="${r.length} of 5 tries done, ${h} good">${[0,1,2,3,4].map(k=>k<r.length?`<i class="${r[k]?"y":"n"}">${r[k]?"✓":"✕"}</i>`:"<i></i>").join("")}</div>
+ ${v||`<div class="two"><button class="go" data-a="hit">She did it</button><button data-a="miss">Not that time</button></div><div class="row"><small class="soft">Try it five times and tap after each one.</small>${r.length?`<button class="plain" data-a="undo">Undo</button>`:""}</div>`}
+ </div><div><div class="say"><div class="time" id="clock"></div><p id="tmsg"></p><button class="dk" id="tgo" data-a="timer"></button></div><div><h3>Last seven days</h3>${week()}</div><h3>Watch out for</h3><p>${l.watch}</p><p><a href="#lesson-${l.id}" style="color:var(--link)">See the whole lesson</a></p></div></section>`}
+// ---------- live mode
+let V={ph:"ready",voice:false,start:0,end:0,ps:0,hold:null},tts=null,lock=null;
+const HOLD=["stay","place","proof","settle","dist","door","away","leave","heel"];
+const say=t=>{if(V.voice&&tts)try{tts.speak(t,{language:"en"}).catch(()=>{})}catch{}};
+const hush=()=>{try{tts?.stop()}catch{}};
+const training=()=>location.hash=="#live"&&(V.ph=="warm"||V.ph=="work");
+function awake(){try{navigator.wakeLock?.request("screen").then(x=>{if(training())lock=x;else x.release()},()=>{})}catch{}}
+function leaveLive(){if(location.hash=="#live"){if(training())awake();return}V.hold=null;hush();try{lock?.release()}catch{}lock=null}
+// the browser's own voice, one sentence at a time because some browsers cut off long speech
+let lines=[];
+const browserVoice=()=>window.speechSynthesis&&window.SpeechSynthesisUtterance?{
+ speak(t){speechSynthesis.cancel();lines=t.match(/[^.!?]+[.!?]*/g).map(x=>x.trim()).filter(Boolean).map(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="en-US";u.rate=.95;return u});lines.forEach(u=>speechSynthesis.speak(u));return Promise.resolve()},
+ stop(){speechSynthesis.cancel()}}:null;
+const cue=()=>{const l=by[P().cur],i=Math.min(les(l.id).step,l.steps.length-1);return [l,i]};
+const readStep=()=>{const [l,i]=cue();say(l.name+". "+l.steps[i][0]+". "+l.steps[i][1])};
+const easy=()=>["sit","down","name","marker"].find(x=>les(x).done&&x!=P().cur)||"marker";
+function live(){const [l,i]=cue(),n=E(P().name),r=P().reps,h=r.filter(x=>x).length,top=(t)=>`<div class="lt"><span class="time" id="lclock"></span><button data-a="quit">${t}</button></div>`;
+ if(V.ph=="ready")return `<div class="live"><div class="lt"><b>${l.name}</b><button data-a="quit">Close</button></div><h1>Before you start</h1><ul class="how"><li>Twenty pea sized treats in your pocket</li><li>Leash and water nearby</li><li>TV off, other pets away</li></ul><div class="say"><h3>Read her first</h3><p><b>Go:</b> loose body, soft eyes, tail level and easy.</p><p><b>Wait:</b> lip licking, yawning, whites of the eyes showing, tail tucked, body stiff. Give her space and try later.</p></div><div class="lb"><button class="go" data-a="begin" data-v="1">${tts?"Start with voice":"Start"}</button>${tts?'<button data-a="begin" data-v="">Start quiet</button>':""}</div></div>`;
+ if(V.ph=="warm")return `<div class="live">${top("End")}${scene("fit",1)}<h1>Warm up</h1><p class="how">Lead ${n} in slow, loose figure eights for one minute. Say her name now and then, and pay when she looks at you.</p><div class="lb"><button class="go" data-a="work">Start the lesson</button></div></div>`;
+ if(V.ph=="done"){const g=logs().filter(x=>x.t>=V.start),e=by[easy()],x=by[P().cur];return `<div class="live"><h1>End on a win</h1><p class="how">${e.id=="marker"?"Say yes, pay her, say free, and walk away.":"Ask for one "+e.name.toLowerCase()+". Pay her, say free, and walk away."} Leave her wanting more.</p><div class="say"><h3>${g.length?"This session":"No full rounds this time"}</h3>${g.map(z=>`<p>${E(by[z.lesson]?.name)}, ${E(by[z.lesson]?.steps[z.step]?.[0]).toLowerCase()}: ${z.hits|0} of 5</p>`).join("")}<p>Next time: ${x.name.toLowerCase()}, ${x.steps[Math.min(les(x.id).step,x.steps.length-1)][0].toLowerCase()}.</p></div><div class="lb"><button class="go" data-a="quit">Done</button></div></div>`}
+ if(r.length==5){const a=verdict(l,i,h);return `<div class="live">${top("End")}<div class="big5">${h}<small> of 5</small></div><h1>${a[0]}</h1><p class="how">${a[1]}</p><label for="note">Note, if you want one<input id="note" value="${E(note)}" maxlength="200" autocomplete="off"></label><div class="lb"><button class="go" data-a="next">${a[2]}</button><button data-a="finish">Save and end session</button><button class="plain" data-a="undo">Undo last try</button></div></div>`}
+ return `<div class="live">${top("End")}${scene(l.id,i)}<div><p class="soft">${l.name}, step ${i+1} of ${l.steps.length}</p><h1>${l.steps[i][0]}</h1></div><p class="how">${l.steps[i][1]}</p>
+ ${HOLD.includes(l.id)?`<div class="hold"><b id="hmsg">${V.hold?"":"Hold timer. A chime means pay her while she stays."}</b><div class="chips">${V.hold?'<button data-a="hstop">Stop</button>':[[3,"3 sec"],[10,"10 sec"],[30,"30 sec"],[60,"1 min"],[180,"3 min"]].map(x=>`<button data-a="hold" data-s="${x[0]}">${x[1]}</button>`).join("")}</div></div>`:""}
+ <div class="lb"><div class="reps" role="img" aria-label="${r.length} of 5 tries done, ${h} good">${[0,1,2,3,4].map(k=>k<r.length?`<i class="${r[k]?"y":"n"}">${r[k]?"✓":"✕"}</i>`:"<i></i>").join("")}</div><div class="two"><button class="go" data-a="hit">She did it</button><button data-a="miss">Not that time</button></div><div class="row">${V.voice?'<button class="plain" data-a="again">Say it again</button>':""}${r.length?'<button class="plain" data-a="undo">Undo</button>':""}</div></div></div>`}
+function tone(f,n){try{for(let k=0;k<n;k++){const o=beep.createOscillator(),g=beep.createGain(),t=beep.currentTime+k*.22;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(beep.destination);o.start(t);o.stop(t+.21)}}catch{}}
+function ltick(){const now=Date.now(),c=$("lclock");
+ if(V.hold){const s=Math.ceil((V.hold.end-now)/1000);if(s<=0){V.hold=null;tone(660,3);draw();if($("hmsg"))$("hmsg").textContent="Time. Pay her and say free, then tap how it went."}else{while(V.hold.pay[0]<=now){V.hold.pay.shift();tone(1100,1)}if($("hmsg"))$("hmsg").textContent=fmt(s)+" left. Pay on the chime."}}
+ if(!c)return;if(V.ph=="warm"){const s=Math.max(0,60-Math.floor((now-V.ps)/1000));c.textContent=fmt(s);if(!s)A.work(),draw()}
+ else{const s=Math.max(0,Math.ceil((V.end-now)/1000));c.textContent=s?fmt(s):"Time. Finish this round.";if(!s&&!V.rung){V.rung=1;tone(880,3);say("That's five minutes. Finish this round, then end on something easy.")}}}
+setInterval(ltick,250);
+function lessons(){const n=L.filter(l=>les(l.id).done).length;return `<section class="w sec"><h1>Lessons</h1><p>${n} of ${L.length} learned. Your plan picks the order. You can open any of them early.</p></section>${STAGES.map((t,k)=>`<section class="w sec" style="padding-top:0"><h2>${t}</h2><ul class="list">${L.filter(l=>l.st==k).map(l=>{const s=les(l.id),c=P().cur==l.id;return `<li><a href="#lesson-${l.id}"><span class="tick ${s.done?"d":""}">${s.done?"✓":""}</span><span><b>${l.name}</b><small class="soft">${s.done?"Learned":c?`Working on it, step ${s.step+1} of ${l.steps.length}`:s.step?`Step ${s.step+1} of ${l.steps.length}`:l.steps.length+" steps"}</small></span></a></li>`}).join("")}</ul></section>`).join("")}`}
+function lesson(id){const l=by[id],s=les(id);return `<header class="hero"><div class="w"><div class="t"><h1>${l.name}</h1><p>${l.goal}</p></div>${dog(l.pose)}</div></header><section class="w sec">${locked(id)?`<div class="say" id="lock"><h3>Locked for now</h3><p>No jumping before 15 months, because her joints are still growing. This opens when the age in her plan says 15 months or older.</p><p><a href="#plan">Go to her plan</a></p></div>`:`<div class="row"><button class="go" data-a="practice" data-id="${id}">${s.done?"Practice again":"Practice this now"}</button><button data-a="learn" data-id="${id}">${s.done?"Mark as not learned":"She already knows this"}</button></div>`}<ol class="cards">${l.steps.map((x,i)=>`<li>${scene(id,i)}<div class="st"><span class="tick ${s.done||i<s.step?"d":""}">${s.done||i<s.step?"✓":i+1}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div></div></li>`).join("")}</ol><h2>Watch out for</h2><p>${l.watch}</p><p><a href="#lessons" style="color:var(--link)">All lessons</a></p></section>`}
+const fixes=()=>`<section class="w sec"><h1>Fix a problem</h1><p>Pick what she's doing. Every fix is the same idea: stop it from paying off, and pay for what you want instead.</p><div>${FIX.map(f=>`<details><summary>${f[0]}</summary><div><ol>${f[1].map(x=>`<li>${x}</li>`).join("")}</ol>${f[2]?`<p><a href="#lesson-${f[2]}" style="color:var(--link)">Lesson: ${by[f[2]].name}</a></p>`:""}</div></details>`).join("")}</div></section>
+<section class="w sec"><h2>What her body is telling you</h2><div class="pair"><div><h3>Keep going</h3><p>Loose body, soft eyes, relaxed mouth, tail level with her back or wagging in wide sweeps.</p></div><div><h3>Ease up</h3><p>Lip licking, yawning, whites of the eyes showing, tense muscles, tucked tail, or a high stiff wag. If she walks away, stop and make it easier. If she keeps turning down food she loves, call your vet.</p></div></div></section>
+<section class="warn"><div class="w sec"><h2>When to get help</h2><p>Growling, snapping, biting, or guarding food is past what an app should coach. Call your vet, and ask for a certified trainer or a veterinary behaviorist. A sudden change in behavior can be pain, so start with the vet.</p><p>Never use these as treats: chocolate, grapes, raisins, onions, garlic, macadamia nuts, or anything with xylitol, including some peanut butters. If she eats one, call your vet or ASPCA Animal Poison Control at <a href="tel:+18884264435">888-426-4435</a>. A fee may apply.</p><p>Watch the heat. Slowing down, hunting for shade and losing focus are early signs. Stop, get to shade, and run cool water over her belly, armpits and groin. Stumbling, collapse or panting she can't control is an emergency, so cool her and head to the vet. During hard work, offer water at least every 15 minutes.</p></div></section>
+<section class="w sec"><h2>Why there's no punishment here</h2><p>The American Veterinary Society of Animal Behavior recommends reward based methods for all dog training. It advises against shock collars, prong collars, leash jerks and yelling, because they hurt the dog's welfare and work no better.</p><p class="soft">Method sources: <a href="https://avsab.org/why-you-need-to-reward-your-dog-in-training-according-to-the-experts/" style="color:var(--link)">AVSAB</a>, <a href="https://www.akc.org/expert-advice/training/teach-your-puppy-these-5-basic-commands/" style="color:var(--link)">AKC basic commands</a>, <a href="https://www.akc.org/expert-advice/training/dog-training-duration-distance-distraction/" style="color:var(--link)">AKC on time, distance and distraction</a>, <a href="https://www.akc.org/products-services/training-programs/canine-good-citizen/canine-good-citizen-test-items/" style="color:var(--link)">AKC Canine Good Citizen</a>, <a href="https://www.akc.org/expert-advice/training/how-to-teach-your-dog-scent-work/" style="color:var(--link)">AKC scent work</a>, <a href="https://www.akc.org/expert-advice/training/think-dog-jump-safely/" style="color:var(--link)">AKC safe jumping</a>.</p></section>`;
+function log(){const g=logs();return `<section class="w sec"><h1>Practice log</h1><p>${g.length?`${g.length} ${g.length==1?"round":"rounds"} of five so far.`:"Nothing here yet. Finish five tries on the Today tab and the round shows up here."}</p>${g.length?`<ul class="log">${g.slice(0,200).map(x=>`<li><div><b>${E(by[x.lesson]?.name||x.lesson)}</b>, ${E(by[x.lesson]?.steps[x.step]?.[0]||"").toLowerCase()}<br><span class="soft">${x.hits|0} of 5, ${E(new Date(x.t).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</span>${x.note?`<br>${E(x.note)}`:""}</div><button class="plain" data-a="del" data-id="${E(x.k)}">Remove</button></li>`).join("")}</ul>`:""}</section><section class="w sec"><h2>Keep her progress safe</h2><p>Everything is saved on this device. A backup is a small file you can keep somewhere else, or use to move to a new phone.</p><div class="row"><button class="dk" data-a="backup">Save a backup</button><button data-a="pick">Restore a backup</button><input type="file" id="rfile" accept=".json,application/json" aria-label="Backup file" hidden></div><p class="soft" id="stat">${E(status)}</p></section>${location.protocol=="https:"&&!window.claude&&!installed()?`<section class="w sec"><h2>Put it on your home screen</h2><p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the Chrome menu and tap Add to Home screen. After that it opens like an app and works with no signal.</p><p class="soft">On iPhone the home screen app starts with its own empty log. If you've already practiced here, save a backup first and restore it there.</p></section>`:""}`}
+// ---------- backup
+const own=(o,k)=>typeof k=="string"&&Object.hasOwn(o,k),obj=x=>x&&typeof x=="object"&&!Array.isArray(x)?x:null;
+const int=(x,a,b)=>Math.min(b,Math.max(a,Math.trunc(Number(x))||0));
+// keeps only what the app understands, so a damaged file can't break it
+function clean(d){const m=obj(obj(d)?.M);if(d?.app!="dogtrain"||!m)return null;const out={};
+ for(const [k,x] of Object.entries(m)){const v=obj(x);if(!v)continue;const id=k.slice(4);
+  if(k=="profile")out[k]={name:typeof v.name=="string"&&v.name.trim().slice(0,30)||"Kita",cur:own(by,v.cur)?v.cur:"marker",reps:Array.isArray(v.reps)?v.reps.slice(0,5).map(r=>r?1:0):[]};
+  else if(k=="survey"){const s={sk:{}};for(const q of Q){const ids=q[3].map(o=>o[0]),a=v[q[0]];s[q[0]]=q[1]=="one"?ids.includes(a)?a:"":ids.filter(i=>Array.isArray(a)&&a.includes(i))}
+   SK.forEach(i=>{const a=obj(v.sk)?.[i];if(["0","1","2"].includes(a))s.sk[i]=a});if(own(COAT,v.coat))s.coat=v.coat;if(["up","flop"].includes(v.ears))s.ears=v.ears;s.ok=!!(v.ok&&s.age&&s.type);out[k]=s}
+  else if(k=="levels"){const s={};LV.forEach((l,i)=>l[2].forEach((_,j)=>{if(v[i+"-"+j]===true)s[i+"-"+j]=true}));out[k]=s}
+  else if(k.startsWith("les-")&&own(by,id))out[k]={step:int(v.step,0,by[id].steps.length-1),done:!!v.done};
+  else if(/^log-\d+$/.test(k)&&Number.isFinite(v.t)&&Math.abs(v.t)<8e15&&own(by,v.lesson))out[k]={t:v.t,lesson:v.lesson,step:int(v.step,0,by[v.lesson].steps.length-1),hits:int(v.hits,0,5),...(typeof v.note=="string"&&v.note?{note:v.note.slice(0,200)}:{})}}
+ return Object.keys(out).length?out:null}
+function swap(m){for(const k of new Set([...Object.keys(M),...Object.keys(m)]))dirty[k]=++seq;M=m;note="";nameD=null;edit=false;local();flush()}
+const backup=()=>JSON.stringify({app:"dogtrain",version:1,savedAt:Date.now(),M});
+async function saveBackup(){const d=new Date(),name=P().name.replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/ /g,"_")||"dog",f=new File([backup()],`${name}_training_${d.getFullYear()}_${String(d.getMonth()+1).padStart(2,"0")}_${String(d.getDate()).padStart(2,"0")}.json`,{type:"application/json"});
+ // phones get the share sheet, so the file can go to Files, Drive or a message
+ if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return toast("Backup saved")}catch(e){if(e.name=="AbortError")return}
+ const a=document.createElement("a"),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast("Backup sent to your downloads")}
+function restore(text){let d=null;try{d=JSON.parse(text)}catch{}const m=clean(d);if(!m)return toast("That file isn't a backup from this app. Nothing changed.");
+ const old=M,n=Object.keys(m).filter(k=>k.startsWith("log-")).length;
+ if(Object.keys(old).length&&!confirm(`Replace what's on this device with the backup? It has ${n} practice ${n==1?"round":"rounds"}.`))return;
+ swap(m);draw();toast("Backup restored",()=>swap(old))}
+const installed=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
+let shown="";
+function draw(){if(locked(P().cur))setP({cur:next(P().cur)?.id||"marker",reps:[]});
+ const h=location.hash.slice(1),id=h.startsWith("lesson-")&&by[h.slice(7)]?h.slice(7):"",tab=id?"lessons":["today","plan","lessons","fixes","log","live"].includes(h)?h:SV().ok?"today":"plan";
+ $("app").innerHTML=id?lesson(id):({today,plan,lessons,fixes,log,live})[tab]();
+ $("nav").innerHTML=[["today","Today"],["plan","Plan"],["lessons","Lessons"],["fixes","Fix it"],["log","Log"]].map(a=>`<a href="#${a[0]}" ${a[0]==tab?'aria-current="page"':""}>${a[1]}</a>`).join("");
+ document.querySelector("nav").hidden=tab=="live";
+ document.title=P().name+"'s training";
+ if(shown!=h){if(shown||h)scrollTo(0,0);shown=h}drawT()}
+let tt;function toast(m,undo){$("toast").hidden=false;$("toast").innerHTML=`<span>${E(m)}</span>`+(undo?'<button id="tu">Undo</button>':"<span></span>");if(undo)$("tu").onclick=()=>{undo();$("toast").hidden=true;draw()};clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,6000)}
+const A={
+ hit(){rep(1)},miss(){rep(0)},
+ undo(){setP({reps:P().reps.slice(0,-1)})},
+ next(){const p=P(),l=by[p.cur],s=les(l.id),i=Math.min(s.step,l.steps.length-1),h=p.reps.filter(x=>x).length,t=Date.now(),n=note.trim();
+  put("log-"+t,{t,lesson:l.id,step:i,hits:h,...(n?{note:n}:{})});note="";let cur=l.id;
+  if(h==5){if(i==l.steps.length-1){put("les-"+l.id,{step:i,done:true});const x=next(l.id);cur=x?x.id:l.id;toast(x?`${l.name} learned. Next up: ${x.name}.`:"Every lesson in her plan is learned. Keep them fresh.")}else put("les-"+l.id,{...s,step:i+1})}
+  else if(h<3&&i)put("les-"+l.id,{...s,step:i-1});
+  setP({cur,reps:[]});scrollTo(0,0);if(location.hash=="#live"&&V.ph=="work")readStep()},
+ timer(){const s=left();if(T.end)T={left:s,end:0};else if(!s)T={left:FULL,end:0};else{T={left:s,end:Date.now()+s*1000};try{beep??=new(window.AudioContext||webkitAudioContext)();beep.resume()}catch{}}drawT();return 1},
+ practice(b){const id=b.dataset.id,s=les(id);if(locked(id))return;if(s.done)put("les-"+id,{step:0,done:true});if(P().cur!=id||s.done)setP({cur:id,reps:[]});location.hash="today"},
+ learn(b){const id=b.dataset.id,s=les(id),p=P();put("les-"+id,{step:0,done:!s.done});if(!s.done&&p.cur==id){const x=next(id);if(x)setP({cur:x.id,reps:[]})}},
+ del(b){const k=b.dataset.id,v=M[k];put(k,null);toast("Round removed",()=>put(k,v))},
+ live(b){A.practice(b);V={...V,ph:"ready"};location.hash="live"},
+ begin(b){V={ph:"warm",voice:!!b.dataset.v&&!!tts,start:Date.now(),end:0,ps:Date.now(),hold:null};try{beep??=new(window.AudioContext||webkitAudioContext)();beep.resume()}catch{}awake();say("Warm up. Lead "+P().name+" in slow, loose figure eights for one minute.")},
+ work(){V={...V,ph:"work",end:Date.now()+3e5,rung:0};readStep()},
+ again(){readStep()},
+ hold(b){const s=+b.dataset.s,n=Date.now(),pay=[];for(let t=n+3000+Math.random()*4000;t<n+s*1000-1500&&s>=10;t+=4000+Math.random()*(s>60?14000:8000))pay.push(t);V.hold={end:n+s*1000,pay}},
+ hstop(){V.hold=null},
+ finish(){V={...V,ph:"done",hold:null};A.next()},
+ quit(){const f=V.ph;hush();if(f=="warm"||f=="work"){V={...V,ph:"done",hold:null};return}V={...V,ph:"ready"};location.hash="today"},
+ build(){const v=SV(),miss=[["age","her age"],["type","what kind of dog she is"]].filter(x=>!v[x[0]]).map(x=>x[1]);if(miss.length){$("serr").textContent="Pick "+miss.join(" and ")+" first.";return 1}
+  const n=(nameD||"").trim();if(n)setP({name:n});nameD=null;
+  const earned=les("marker").done;SK.forEach(id=>{const a=v.sk[id],s=les(id);if(a==="2"&&!s.done){put("les-"+id,{step:0,done:true});const m=x=>(NEED[x]||[]).forEach(y=>{if(!les(y).done&&!(v.sk[y]==="0"||v.sk[y]==="1"))put("les-"+y,{step:0,done:true});m(y)});m(id)}else if(a==="1"&&!s.done&&!s.step)put("les-"+id,{step:1,done:false})});
+  if(!earned&&les("marker").done&&v.me.includes("new"))put("les-marker",{step:0,done:false});
+  put("survey",{...v,ok:true});edit=false;const q=queue();if(q[0])setP({cur:q[0].id,reps:[]});if(location.hash!="#plan")location.hash="plan";scrollTo(0,0)},
+ retake(){edit=true;scrollTo(0,0)},
+ backup(){saveBackup();return 1},pick(){$("rfile").click();return 1}
+};
+function rep(x){const r=P().reps;if(r.length<5)setP({reps:[...r,x]});V.hold=null;if(location.hash=="#live"&&P().reps.length==5){const [l,i]=cue(),a=verdict(l,i,P().reps.filter(y=>y).length);say(a[0]+" "+a[1])}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(!A[a](b)){draw();if(P().reps.length==5&&$("verdict")&&a!="del"){$("verdict").focus({preventScroll:true});$("verdict").scrollIntoView({block:"nearest"})}else document.querySelector(`[data-a="${a}"]`)?.focus({preventScroll:true})}});
+document.addEventListener("change",e=>{const t=e.target,n=t.name||"";
+ if(t.id=="rfile"){const f=t.files[0];t.value="";if(f)f.text().then(restore,()=>toast("That file could not be read. Nothing changed."));return}
+ if(t.id.startsWith("lv-")){put("levels",{...M.levels,[t.id.slice(3)]:t.checked});return}
+ if(!t.closest(".survey")||t.id=="dname")return;const v=SV();
+ if(n.startsWith("sk-"))v.sk={...v.sk,[n.slice(3)]:t.value};else if(t.type=="radio")v[n]=t.value;else v[n]=t.checked?[...v[n],t.value]:v[n].filter(x=>x!=t.value);
+ put("survey",v);if(n=="coat"||n=="ears"){const o=document.querySelector(".hero svg");if(o)o.outerHTML=dog("sit")}});
+document.addEventListener("input",e=>{if(e.target.id=="note")note=e.target.value;if(e.target.id=="dname")nameD=e.target.value});
+addEventListener("hashchange",()=>{leaveLive();draw()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&training()){awake();try{beep?.resume()}catch{}}});
+addEventListener("pagehide",hush);
+if(!window.claude)tts=browserVoice();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({note,nameD,T,edit,V}));
+const start=d=>{if(d){note=d.note||"";nameD=d.nameD??null;edit=!!d.edit;if(d.V)V=d.V;if(d.T)T=d.T}draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+draw();
+(async()=>{try{if(!window.claude)return;tts=await window.claude.use?.("tts").catch(()=>null)||browserVoice();if(tts&&location.hash=="#live"&&V.ph=="ready")draw()}catch{}})();
+// ---------- offline
+if(!window.claude&&location.protocol.startsWith("http")&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!window.claude&&installed())navigator.storage?.persist?.().catch(()=>{});
+// ---------- account sync
+(async()=>{const off=()=>stat("Saved on this device only. Save a backup now and then.");try{
+ const [db,user]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);if(!db||!user)return off();
+ const id=await user.id();if(!id)return off();
+ const c=db.collection("data/users/"+id);
+ c.onSnapshot(s=>{const fresh=!s.metadata?.fromCache;const seen={};
+  s.docs.forEach(d=>{seen[d.id]=1;if(!(d.id in dirty))M[d.id]=JSON.parse(JSON.stringify(d.data()))});
+  if(fresh){for(const k in M)if(!seen[k]&&!(k in dirty))delete M[k];if(!col){col=c;stat("Saved to your account");flush()}}
+  local();const f=document.activeElement;if(!f||f.type=="checkbox"&&f.id.startsWith("lv-")||!/^(INPUT|TEXTAREA)$/.test(f.tagName))draw()},off);
+}catch{off()}})();
+}
+</script></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset="utf-8"><title>App tests</title>
+<!-- Serve the project folder over localhost and open /tests/. Your saved progress is put back afterwards. -->
+<style>body{font:16px system-ui;margin:20px}iframe{width:390px;height:700px;border:1px solid #999}.f{color:#c00}</style>
+<h1>App tests</h1><ol id="o"></ol><div id="box"></div>
+<script>
+const KEY="dogtrain1",wait=ms=>new Promise(r=>setTimeout(r,ms)),results=[];let W,D,spoken,errs;
+const ok=(c,m)=>{if(!c)throw Error(m)};
+const eq=(a,b,m="")=>ok(JSON.stringify(a)===JSON.stringify(b),`${m} got ${JSON.stringify(a)}, wanted ${JSON.stringify(b)}`);
+const M=()=>JSON.parse(localStorage[KEY]||"{}").M||{};
+const S=(o={})=>({age:"adult",type:"mix",hard:[],goal:[],time:"5",me:[],sk:{},ok:true,...o});
+async function open(m,hash=""){localStorage[KEY]=JSON.stringify({M:m,dirty:{}});box.innerHTML="";const f=document.createElement("iframe");
+ const l=new Promise(r=>f.onload=r);f.src="../index.html?t="+Math.random()+hash;box.append(f);await l;W=f.contentWindow;D=W.document;spoken=[];errs=[];
+ W.addEventListener("error",e=>errs.push(e.message));W.speechSynthesis.speak=u=>spoken.push(u.text);W.confirm=()=>true;await wait(60)}
+const click=s=>{const e=D.querySelector(s);ok(e,"missing "+s);e.click()};
+const go=async h=>{W.location.hash=h;await wait(80)};
+const five=n=>{for(let i=0;i<5;i++)click(`[data-a=${i<n?"hit":"miss"}]`)};
+async function pick(text){const t=new W.DataTransfer();t.items.add(new W.File([text],"b.json",{type:"application/json"}));const i=D.querySelector("#rfile");ok(i,"no restore input");i.files=t.files;i.dispatchEvent(new W.Event("change",{bubbles:true}));await wait(150)}
+const wrap=m=>JSON.stringify({app:"dogtrain",version:1,savedAt:1,M:m});
+const T={
+ async "five of five moves up, three repeats, two goes back"(){await open({survey:S(),profile:{name:"Kita",cur:"sit",reps:[]}},"#today");five(5);click("[data-a=next]");eq(M()["les-sit"].step,1);five(3);click("[data-a=next]");eq((M()["les-sit"]).step,1);five(2);click("[data-a=next]");eq(M()["les-sit"].step,0)},
+ async "practice again keeps the lesson learned"(){await open({survey:S(),"les-sit":{step:3,done:true}},"#lesson-sit");click("[data-a=practice]");await wait(80);eq(M()["les-sit"].done,true);eq(M().profile.cur,"sit");five(1);click("[data-a=next]");eq(M()["les-sit"].done,true);five(5);click("[data-a=next]");eq(M()["les-sit"],{step:1,done:true})},
+ async "obstacles locked under 15 months and with no age"(){for(const age of["pup","teen",""]){await open({survey:S({age})},"#lesson-hup");ok(!D.querySelector("[data-a=practice]"),"practice shown for "+age);ok(/15 months/.test(D.querySelector("#lock")?.innerText),"no reason shown")}},
+ async "obstacles open for a grown dog"(){await open({survey:S()},"#lesson-hup");click("[data-a=practice]");eq(M().profile.cur,"hup")},
+ async "a young dog is moved off obstacles"(){for(const h of["#today","#live"]){await open({survey:S({age:"teen"}),profile:{name:"Kita",cur:"hup",reps:[1]}},h);ok(!/Obstacles/.test(D.querySelector("#app").innerText),h);ok(M().profile.cur!="hup","still current")}},
+ async "retaking the survey keeps an earned marker"(){await open({survey:S({me:["new"]}),"les-marker":{step:2,done:true}},"#plan");click("[data-a=retake]");click("[data-a=build]");eq(M()["les-marker"].done,true)},
+ async "a first dog still starts with the marker"(){await open({survey:S({ok:false,me:["new"],sk:{sit:"2"}})},"#plan");click("[data-a=build]");eq(M()["les-marker"].done,false);eq(M()["les-sit"].done,true)},
+ async "leaving live stops hold and voice, no errors"(){await open({survey:S(),profile:{name:"Kita",cur:"stay",reps:[]}},"#live");let stops=0;W.speechSynthesis.cancel=()=>stops++;click("[data-a=begin]");click("[data-a=work]");click("[data-s='3']");stops=0;await go("today");await wait(3500);eq(errs,[]);ok(stops>0,"voice kept going")},
+ async "hold timer finishes in live"(){await open({survey:S(),profile:{name:"Kita",cur:"stay",reps:[]}},"#live");click("[data-a=begin]");click("[data-a=work]");click("[data-s='3']");await wait(3500);ok(/Time\. Pay her/.test(D.querySelector("#hmsg").textContent),"no message");eq(errs,[])},
+ async "voice reads the step"(){await open({survey:S(),profile:{name:"Kita",cur:"sit",reps:[]}},"#live");click("[data-a=begin][data-v='1']");ok(/Warm up/.test(spoken.join(" ")),"no warm up");click("[data-a=work]");ok(/Follow the treat/.test(spoken.join(" ")),"no step");spoken=[];click("[data-a=again]");ok(/Hold a treat at her nose/.test(spoken.join(" ")),"no repeat")},
+ async "start quiet says nothing"(){await open({survey:S()},"#live");click("[data-a=begin][data-v='']");click("[data-a=work]");five(5);eq(spoken,[])},
+ async "ending a session does not read the next step"(){await open({survey:S(),profile:{name:"Kita",cur:"sit",reps:[]}},"#live");click("[data-a=begin][data-v='1']");click("[data-a=work]");five(5);spoken=[];click("[data-a=finish]");eq(spoken,[]);ok(/End on a win/.test(D.body.innerText),"no end screen");eq(M()["les-sit"].step,1)},
+ async "backup then restore brings everything back"(){const m={survey:S({hard:["come"]}),profile:{name:"Kita",cur:"sit",reps:[1,0]},"les-marker":{step:2,done:true},"log-5":{t:5,lesson:"sit",step:0,hits:4,note:"good"},levels:{"0-1":true}};await open(m,"#log");let blob;W.URL.createObjectURL=b=>(blob=b,"#log");W.navigator.canShare=()=>false;click("[data-a=backup]");const t=await blob.text();await open({},"#log");await pick(t);for(const k in m)for(const j in m[k])eq(M()[k]?.[j],m[k][j],k+"."+j)},
+ async "a wrong file changes nothing"(){for(const t of["not json","null","[]",'{"a":1}',wrap({}),wrap(null)]){await open({survey:S(),"les-sit":{step:1,done:false}},"#log");const b=localStorage[KEY];await pick(t);eq(localStorage[KEY],b,t);ok(!D.querySelector("#toast").hidden,"no message");}eq(errs,[])},
+ async "a damaged backup is cleaned"(){await open({},"#log");await pick(wrap({profile:{name:"Kita",cur:"<b>",reps:"x"},survey:S({age:"zz",hard:["nope","come"],goal:7,time:"9"}),"les-sit":{step:99,done:1},"les-bad":{step:0},"log-9":{t:9,lesson:"sit",step:0,hits:99,note:"<img src=x onerror=parent.hacked=1>"},"log-x":{t:"x"}}));eq(M().survey.hard,["come"]);eq(M()["les-sit"].step,3);ok(!M()["les-bad"]&&!M()["log-x"],"kept junk");for(const h of["today","plan","lessons","log","live"])await go(h);ok(!window.hacked,"markup ran");eq(errs,[])},
+ async "restore can be undone"(){await open({"les-sit":{step:2,done:false}},"#log");await pick(wrap({"les-down":{step:1,done:false}}));ok(!M()["les-sit"],"not replaced");click("#tu");eq(M()["les-sit"].step,2);ok(!M()["les-down"],"left over")}
+};
+(async()=>{const keep=localStorage[KEY];for(const n in T){let e="";try{await T[n]()}catch(x){e=x.message}results.push([n,e]);const li=document.createElement("li");li.textContent=(e?"FAIL ":"pass ")+n+(e?": "+e:"");if(e)li.className="f";o.append(li)}
+ box.innerHTML="";keep===undefined?localStorage.removeItem(KEY):localStorage[KEY]=keep;document.title=results.filter(r=>r[1]).length+" failed of "+results.length;window.finished=true})();
+</script>
